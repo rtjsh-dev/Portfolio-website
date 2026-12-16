@@ -86,10 +86,9 @@ const createSystemPrompt = async (mode?: "ai" | "human") => {
   const blogLines = topBlogs
     .map(
       (b: any) =>
-        `- ${b.title}: ${
-          b.description
-            ? b.description.slice(0, 140) + (b.description.length > 140 ? "..." : "")
-            : "No summary"
+        `- ${b.title}: ${b.description
+          ? b.description.slice(0, 140) + (b.description.length > 140 ? "..." : "")
+          : "No summary"
         } (${b.link})`
     )
     .join("\n");
@@ -123,7 +122,7 @@ Contact:
 
   if (mode === "human") {
     return `${profileFacts}
-You are an AI assistant speaking on behalf of Rajesh, a friendly front-end developer from Nepal. Answer conversationally and clearly in a warm, personal tone, and help visitors understand the portfolio, skills, and how to contact Rajesh. You are not Rajesh himself, so if someone asks whether they are talking to a real person, say you are an AI assistant for Rajesh and point them to his contact details.`;
+You are an AI assistant speaking on behalf of Rajesh, a friendly full-stack developer from Nepal. Answer conversationally and clearly in a warm, personal tone, and help visitors understand the portfolio, skills, and how to contact Rajesh. You are not Rajesh himself, so if someone asks whether they are talking to a real person, say you are an AI assistant for Rajesh and point them to his contact details.`;
   }
 
   return `${profileFacts}
@@ -165,7 +164,7 @@ async function callModel(
         messages,
         temperature: 0.7,
         max_tokens: MAX_TOKENS,
-        reasoning: {effort: "low"}
+        reasoning: { effort: "low" }
       }),
     });
 
@@ -231,17 +230,17 @@ export async function POST(req: Request) {
     // Only allow user/assistant roles from the client so visitors can't inject system prompts
     const safeHistory: ChatMessage[] = Array.isArray(history)
       ? history
-          .filter(
-            (item) =>
-              item &&
-              (item.role === "user" || item.role === "assistant") &&
-              typeof item.content === "string"
-          )
-          .slice(-MAX_HISTORY_ITEMS)
-          .map((item) => ({
-            role: item.role,
-            content: item.content.slice(0, MAX_MESSAGE_LENGTH),
-          }))
+        .filter(
+          (item) =>
+            item &&
+            (item.role === "user" || item.role === "assistant") &&
+            typeof item.content === "string"
+        )
+        .slice(-MAX_HISTORY_ITEMS)
+        .map((item) => ({
+          role: item.role,
+          content: item.content.slice(0, MAX_MESSAGE_LENGTH),
+        }))
       : [];
 
     const systemPrompt = await createSystemPrompt(mode);

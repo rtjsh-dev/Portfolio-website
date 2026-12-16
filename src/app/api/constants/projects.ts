@@ -20,10 +20,10 @@ export const projectsData = [
   {
     id: 3,
     order: 3000,
-    title: "DevTasks",
-    description: "A modern tool to handle the day-to-day tasks of a developer in an efficient manner.",
-    imageUrl: "https://res.cloudinary.com/dgzae8ni0/image/upload/v1758964072/jot-thoughts_shom8r.png",
-    link: "https://github.com/rtjsh-dev/DevTasks",
+    title: "Interview Master",
+    description: "A full-stack platform designed to help job seekers prepare for interviews and build confidence in their job search.",
+    imageUrl: "/image.png",
+    link: "https://github.com/rtjsh-dev/interview-master.git",
     categories: ["Full Stack"],
   }
 ];
