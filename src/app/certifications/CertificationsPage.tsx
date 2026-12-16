@@ -14,7 +14,7 @@ type Certification = {
   link: string;
   imageUrl: string;
   categories: string[];
-  issuedDate: string;
+  issuedDate?: string;
 };
 
 export default function CertificationsPage() {
@@ -126,9 +126,11 @@ export default function CertificationsPage() {
                     ))}
                   </div>
 
-                  <CardDescription className="text-sm text-gray-600">
-                    Issued Date: {formatDate(cert.issuedDate)}
-                  </CardDescription>
+                  {cert.issuedDate && (
+                    <CardDescription className="text-sm text-gray-600">
+                      Issued Date: {formatDate(cert.issuedDate)}
+                    </CardDescription>
+                  )}
                 </CardContent>
               </Card>
             ))}

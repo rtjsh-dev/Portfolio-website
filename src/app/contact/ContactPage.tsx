@@ -93,7 +93,7 @@ export default function ContactPage() {
 
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Rajesh Thapa</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">Front-end developer • Web & APIs</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">Full-stack developer • Web & APIs</p>
 
                   <div className="mt-4 text-sm text-gray-700 dark:text-gray-300 space-y-1">
                     <div className="flex items-center gap-2">

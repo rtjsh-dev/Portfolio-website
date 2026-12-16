@@ -78,5 +78,12 @@ export const certifications = [
     imageUrl: "https://res.cloudinary.com/dqmkdv7ho/image/upload/v1762186736/Python_Basics_w0l1tv.png",
     categories: ["Python"],
     issuedDate: "2024-12-20",
+  },
+  {
+    id: 11,
+    title: "Internship Certificate",
+    link: "/certificate.png",
+    imageUrl: "/certificate.png",
+    categories: ["Internship"],
   }
 ];

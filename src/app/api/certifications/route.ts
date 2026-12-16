@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const certs = certifications
       .slice()
-      .sort((a, b) => new Date(b.issuedDate).getTime() - new Date(a.issuedDate).getTime());
+      .sort((a, b) => new Date(b.issuedDate ?? 0).getTime() - new Date(a.issuedDate ?? 0).getTime());
     return NextResponse.json(certs);
   } catch (error) {
     return handleError(error);
