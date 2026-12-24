@@ -48,11 +48,10 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-4 py-2 rounded-md transition-colors ${
-                    isActive
+                  className={`px-4 py-2 rounded-md transition-colors ${isActive
                       ? "bg-gray-900 dark:bg-gray-700 text-white"
                       : "bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-white"
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </Link>
@@ -84,11 +83,10 @@ export function Navbar() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`px-4 py-2 rounded-md transition-colors block ${
-                      isActive
+                    className={`px-4 py-2 rounded-md transition-colors block ${isActive
                         ? "bg-gray-900 dark:bg-gray-700 text-white"
                         : "bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-white"
-                    }`}
+                      }`}
                     onClick={() => setOpen(false)}
                   >
                     {link.label}
