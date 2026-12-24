@@ -70,15 +70,3 @@ import { certifications } from "../api/constants/certifications";
 
 export const projects = projectsData;
 export const certificationsList = certifications;
-
-// Helper to fetch latest blog summaries from the blogs API
-export async function fetchBlogs() {
-  try {
-    const res = await fetch("/api/blogs");
-    if (!res.ok) return [];
-    const data = await res.json();
-    return data;
-  } catch (err) {
-    return [];
-  }
-}

@@ -88,7 +88,7 @@ export default function ContactPage() {
             <Card className="shadow-xl overflow-hidden bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm">
               <div className="p-6 flex flex-col sm:flex-row items-center gap-6">
                 <div className="w-28 h-28 rounded-full overflow-hidden bg-gray-100 dark:bg-gray-700 flex-shrink-0">
-                  <img src="/profile_pic.png" alt="Profile" className="w-full h-full object-cover" />
+                  <img src="/rt1.jpeg" alt="Profile" className="w-full h-full object-cover" />
                 </div>
 
                 <div className="flex-1">

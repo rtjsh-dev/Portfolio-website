@@ -8,7 +8,7 @@ import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiNodedotjs, SiExpre
 import { MdDevices } from "react-icons/md";
 import { FaGithub, FaInstagram, FaLinkedin, FaDiscord } from "react-icons/fa";
 
-import profile_pic from "../../../public/profile_pic.png";
+import profile_pic from "../../../public/rt1.jpeg";
 import QuoteOfTheDay from "@/components/Quotes";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import { projectsData } from "../api/constants/projects";
@@ -148,7 +148,7 @@ export default function AboutPage() {
 
       {/* Highlights / Stats */}
       <section className="mb-12" ref={statsRef}>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <Link href="/projects">
             <Card className="text-center p-6 hover:shadow-xl transition-shadow bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm">
               <div className="flex flex-col items-center">
@@ -169,18 +169,6 @@ export default function AboutPage() {
                   <span className="text-4xl md:text-5xl font-extrabold text-black dark:text-white">+</span>
                 </div>
                 <CardTitle className="text-lg font-semibold mt-3">Certifications</CardTitle>
-              </div>
-            </Card>
-          </Link>
-
-          <Link href="/blogs">
-            <Card className="text-center p-6 hover:shadow-xl transition-shadow bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm">
-              <div className="flex flex-col items-center">
-                <div className="flex items-baseline gap-1">
-                  <AnimatedNumber value={3} start={statsVisible} className="text-4xl md:text-5xl font-extrabold text-black dark:text-white" />
-                  <span className="text-4xl md:text-5xl font-extrabold text-black dark:text-white">+</span>
-                </div>
-                <CardTitle className="text-lg font-semibold mt-3">Blogs</CardTitle>
               </div>
             </Card>
           </Link>

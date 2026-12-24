@@ -14,11 +14,11 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"] }
 
 export const metadata: Metadata = {
   title: "Rajesh Thapa",
-  description: "Personal portfolio of Rajesh Thapa showcasing projects, blogs, skills, and contact information built with Next.js.",
+  description: "Personal portfolio of Rajesh Thapa showcasing projects, skills, and contact information built with Next.js.",
   keywords: ["Rajesh Thapa", "Portfolio", "Full Stack", "React", "Next.js", "Backend Projects", "Web Development"],
   openGraph: {
     title: "Rajesh Thapa",
-    description: "Personal portfolio of Rajesh Thapa showcasing projects, blogs, skills, and contact information built with Next.js.",
+    description: "Personal portfolio of Rajesh Thapa showcasing projects, skills, and contact information built with Next.js.",
     url: "https://trajesh.com.np",
     siteName: "Rajesh Thapa",
     type: "website",

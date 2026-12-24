@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { profileInfo, experience, education, contactInfo, projects, certificationsList, fetchBlogs } from "@/app/about/data";
+import { profileInfo, experience, education, contactInfo, projects, certificationsList } from "@/app/about/data";
 
 type ChatHistoryItem = {
   role: "user" | "assistant";
@@ -24,8 +24,6 @@ const MAX_TOKENS = 1500; // reasoning models can burn tokens on "thinking" befor
 
 const RATE_LIMIT_MAX = 15; // requests per IP...
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // ...per 10 minutes
-
-const BLOG_CACHE_MS = 5 * 60 * 1000;
 
 const FRIENDLY_ERROR =
   "The AI is unavailable right now. Please try again later or contact Rajesh directly.";
@@ -54,25 +52,8 @@ function isRateLimited(ip: string): boolean {
   return entry.count > RATE_LIMIT_MAX;
 }
 
-// ---------- Blog cache (avoids refetching on every message) ----------
-let blogCache: { data: any[]; fetchedAt: number } | null = null;
-
-async function getBlogs(): Promise<any[]> {
-  const now = Date.now();
-  if (blogCache && now - blogCache.fetchedAt < BLOG_CACHE_MS) {
-    return blogCache.data;
-  }
-  const blogs = await fetchBlogs().catch(() => []);
-  const data = Array.isArray(blogs) ? blogs : [];
-  blogCache = { data, fetchedAt: now };
-  return data;
-}
-
 // ---------- System prompt ----------
 const createSystemPrompt = async (mode?: "ai" | "human") => {
-  const blogs = await getBlogs();
-  const topBlogs = blogs.slice(0, 3);
-
   const projectLines = (projects || [])
     .slice(0, 5)
     .map((p: any) => `- ${p.title}: ${p.description} (${p.link || "no link"})`)
@@ -81,16 +62,6 @@ const createSystemPrompt = async (mode?: "ai" | "human") => {
   const certLines = (certificationsList || [])
     .slice(0, 8)
     .map((c: any) => `- ${c.title} (${c.issuedDate || "date unknown"})`)
-    .join("\n");
-
-  const blogLines = topBlogs
-    .map(
-      (b: any) =>
-        `- ${b.title}: ${b.description
-          ? b.description.slice(0, 140) + (b.description.length > 140 ? "..." : "")
-          : "No summary"
-        } (${b.link})`
-    )
     .join("\n");
 
   const profileFacts = `
@@ -112,8 +83,6 @@ Projects:
 ${projectLines}
 Certifications:
 ${certLines}
-Blogs:
-${blogLines}
 Contact:
 - Email: ${contactInfo.email}
 - LinkedIn: ${contactInfo.linkedin}
