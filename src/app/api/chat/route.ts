@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { profileInfo, experience, education, contactInfo, projects, certificationsList } from "@/app/about/data";
+import { certifications } from "@/content/certifications";
+import { projects } from "@/content/projects";
+import { education, experience, intro, pastExperience, site, skills, socials } from "@/content/site";
 
 type ChatHistoryItem = {
   role: "user" | "assistant";
@@ -54,39 +56,39 @@ function isRateLimited(ip: string): boolean {
 
 // ---------- System prompt ----------
 const createSystemPrompt = async (mode?: "ai" | "human") => {
-  const projectLines = (projects || [])
-    .slice(0, 5)
-    .map((p: any) => `- ${p.title}: ${p.description} (${p.link || "no link"})`)
+  const projectLines = projects
+    .map((p) => `- ${p.title}: ${p.intro} Built with ${p.stack.join(", ")}. Live: ${p.live} Source: ${p.source}`)
     .join("\n");
-
-  const certLines = (certificationsList || [])
-    .slice(0, 8)
-    .map((c: any) => `- ${c.title} (${c.issuedDate || "date unknown"})`)
+  const certLines = certifications
+    .map((c) => `- ${c.title}, ${c.issuer} (${c.issued || "date not given"})`)
     .join("\n");
+  const timeline = (items: typeof pastExperience) =>
+    items.map((i) => `- ${i.title}, ${i.org} (${i.period}): ${i.description}`).join("\n");
 
   const profileFacts = `
 You are an AI assistant for Rajesh's portfolio.
 Use the profile facts below when answering personal questions.
 If you don't know something, say so and suggest contacting Rajesh instead of guessing.
+Reply in plain text without Markdown, because the chat window shows it as written.
 
-Name: ${profileInfo.name}
-Title: ${profileInfo.title}
-Tagline: ${profileInfo.tagline}
-Bio: ${profileInfo.bio}
-Skills: ${profileInfo.skills.join(", ")}
-Strengths: ${profileInfo.strengths.join(", ")}
-Experience:
-${experience.map((item) => `- ${item.title} (${item.period}): ${item.description}`).join("\n")}
+Name: ${site.name}
+Title: ${site.role}
+From: ${site.place}
+Bio, in Rajesh's words: ${intro}
+Skills: ${skills.join(", ")}
+Current roles:
+${timeline(experience)}
+Past roles, not held any more:
+${timeline(pastExperience)}
 Education:
-${education.map((item) => `- ${item.title} (${item.period}): ${item.description}`).join("\n")}
+${timeline(education)}
 Projects:
 ${projectLines}
-Certifications:
+Certificates:
 ${certLines}
 Contact:
-- Email: ${contactInfo.email}
-- LinkedIn: ${contactInfo.linkedin}
-- GitHub: ${contactInfo.github}
+- Email: ${site.email}
+${socials.map((s) => `- ${s.label}: ${s.href}`).join("\n")}
 `;
 
   if (mode === "human") {
@@ -126,7 +128,7 @@ async function callModel(
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
-        "HTTP-Referer": process.env.SITE_URL || "http://localhost:3000",
+        "HTTP-Referer": process.env.SITE_URL || site.url,
       },
       body: JSON.stringify({
         model,
@@ -189,10 +191,11 @@ export async function POST(req: Request) {
     // Prefer the new name, but keep working with your existing .env.local
     const apiKey = process.env.OPENROUTER_API_KEY ?? process.env.OPENAI_API_KEY;
     if (!apiKey) {
+      console.error("Chat: set OPENROUTER_API_KEY");
       const fallback =
         mode === "human"
-          ? "Rajesh is available for direct conversations through the contact form below or by email at rajesh025thapa@gmail.com."
-          : "This chatbot is running in demo mode because no API key is configured. Please set OPENROUTER_API_KEY in .env.local to enable real AI responses.";
+          ? `Rajesh is available through the contact page or by email at ${site.email}.`
+          : `The chat is switched off right now. You can email Rajesh at ${site.email}.`;
       return NextResponse.json({ reply: fallback });
     }
 

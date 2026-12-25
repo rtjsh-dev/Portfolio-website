@@ -1,19 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { PageTitle } from "@/components/PageTitle";
+
+export const metadata: Metadata = { title: { absolute: "Page not found | Rajesh Thapa" }, robots: { index: false } };
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
-      <h1 className="text-6xl font-bold mb-4 animate-bounce text-black dark:text-white">
-        404 Not Found
-      </h1>
-      <p className="text-gray-500 mb-6">
-        Looks like you've ventured into the unknown digital realm.
-      </p>
-      <Link href="/about" prefetch={false}>
-        <button className="bg-black text-white rounded-md px-6 py-2 hover:bg-gray-800 transition cursor-pointer">
-          Return Home
-        </button>
-      </Link>
+    <div className="wrap page-top min-h-[60svh]">
+      <PageTitle>There's no page here</PageTitle>
+      <p className="lead mt-8 max-w-xl">The address may be mistyped, or the page has moved.</p>
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Link href="/" className="button">
+          Go to the home page
+        </Link>
+        <Link href="/projects" className="link py-2">
+          See projects
+        </Link>
+      </div>
     </div>
   );
 }

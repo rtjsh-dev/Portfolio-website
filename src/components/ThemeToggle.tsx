@@ -1,22 +1,26 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "@/context/ThemeContext";
 
 export function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+  const toggle = () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Storage can be blocked. The switch still works for this visit.
+    }
+  };
 
   return (
     <button
-      onClick={toggleTheme}
-      className="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-      aria-label="Toggle theme"
+      type="button"
+      onClick={toggle}
+      aria-label="Switch between light and dark"
+      className="grid size-11 cursor-pointer place-items-center"
     >
-      {theme === "light" ? (
-        <Moon className="w-5 h-5 text-gray-800 dark:text-gray-200" />
-      ) : (
-        <Sun className="w-5 h-5 text-gray-800 dark:text-gray-200" />
-      )}
+      <Moon className="size-5 dark:hidden" />
+      <Sun className="hidden size-5 dark:block" />
     </button>
   );
 }

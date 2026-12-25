@@ -1,120 +1,933 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Room for a label on the chat button. A phone on its side is wide but not tall. */
+@custom-variant roomy (@media (min-width: 48rem) and (min-height: 32rem));
 
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
+/*
+  Colour
+  - Day: near-white page, near-black ink, one blue.
+  - Night: the same poster the other way round, with a deep blue page, white ink
+    and a white card.
+  The ID card reads --card, --on-card and --strap from here too.
 
+  Shape: a 12-column grid, 8px spacing and square corners.
+*/
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  color-scheme: light;
+  --ground: #fafafa;
+  --surface: #eceef3;
+  --ink: #09090b;
+  --muted: #52525b;
+  --rule: #d4d6dd;
+  --accent: #1f3dff;
+  --on-accent: #ffffff;
+  --error: #b80f2e;
+
+  --card: #1f3dff;
+  --on-card: #ffffff;
+  --strap: #09090b;
+  --on-strap: #ffffff;
+  --slab: #1f3dff;
+  --on-slab: #ffffff;
+  --slab-edge: #1127b8;
+
+  --head: 4.5rem;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --gap: 1.5rem;
+  --section: clamp(7rem, 14vw, 13rem);
+
+  --quick: 0.2s;
+  --move: 0.7s;
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --ground: #101c86;
+  --surface: #1d2b9e;
+  --ink: #ffffff;
+  --muted: #c3cbff;
+  --rule: #4552bd;
+  --accent: #ffffff;
+  --on-accent: #101c86;
+  --error: #ffc2cc;
+
+  --card: #ffffff;
+  --on-card: #101c86;
+  --strap: #ffffff;
+  --on-strap: #101c86;
+  --slab: #ffffff;
+  --on-slab: #101c86;
+  --slab-edge: #a9b4f5;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-error: var(--error);
+  --font-sans: var(--font-archivo), var(--font-anek-ne), system-ui, sans-serif;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    /* Keeps focused links clear of the header and the chat button. */
+    scroll-padding-block: 6rem;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background text-foreground;
+    overflow-x: clip;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .grid-12 > * {
+    grid-column: 1 / -1;
+  }
+  .page-top {
+    padding-top: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  /*
+    Sized from its own length, so any title fills the row without breaking on wide
+    screens, and its longest word still fits on small ones. --wide is the average
+    width of a letter, in ems.
+  */
+  .page-title {
+    --row: calc(min(100vw, 90rem) - 2 * var(--gutter));
+    font-size: clamp(
+      min(2.75rem, var(--row) / (var(--word) * (var(--wide, 0.62) + 0.06))),
+      var(--row) / (var(--len) * var(--wide, 0.62)),
+      11rem
+    );
+    font-stretch: 100%;
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    margin-left: -0.04em;
+  }
+  .section-title {
+    font-size: clamp(2.25rem, 4.6vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+  /* Shares a row with a picture, so the longest word has to fit its column. */
+  .title-column {
+    container-type: inline-size;
+  }
+  .title-column .section-title {
+    font-size: min(clamp(2.25rem, 4.6vw, 4rem), 100cqi / (var(--word) * 0.68));
+  }
+  .item-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .lead {
+    font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+    line-height: 1.45;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.28em;
+    transition: text-underline-offset var(--quick);
+  }
+  .link:hover {
+    text-underline-offset: 0.14em;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.5rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--quick), color var(--quick), scale 0.12s;
+  }
+  .button:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+  .button:active {
+    scale: 0.97;
+  }
+  .button:disabled {
+    opacity: 0.5;
+    cursor: progress;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.8rem 1rem;
+    border: 2px solid transparent;
+    border-bottom-color: var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 400;
+  }
+  .field:focus-visible {
+    outline-offset: 0;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+  .field::placeholder {
+    color: var(--muted);
+  }
+
+  .site-header {
+    position: sticky;
+    z-index: 30;
+    top: 0;
+    background: var(--ground);
+    view-transition-name: site-header;
+  }
+  .nav-link {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding-inline: 0.8rem;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    text-decoration-line: underline;
+  }
+  .nav-link[aria-current="page"] {
+    font-weight: 650;
+  }
+}
+
+/* The header is see-through at the top of the page, so the ID card's strap can pass behind it. */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-fill linear both;
+    animation-timeline: scroll();
+    animation-range: 1.5rem 6rem;
+  }
+  @keyframes header-fill {
+    from {
+      background: transparent;
+    }
+  }
+}
+
+/*
+  Width means something here. Type stretches when there is room and gives way
+  when something pushes it: the name against the ID card, titles as they arrive.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 768px) {
+    .page-title {
+      animation: widen 0.9s var(--settle) both;
+      white-space: nowrap;
+    }
+  }
+  @keyframes widen {
+    from {
+      font-stretch: 62%;
+    }
+  }
+}
+.stretch {
+  font-stretch: 100%;
+  transition: font-stretch 0.35s var(--settle), color var(--quick);
+}
+@media (hover: hover) {
+  .stretch:hover {
+    font-stretch: 118%;
+    color: var(--accent);
+  }
+  /* Leaves room for the wider letters, so they never run off the page. */
+  .page-title.stretch {
+    --wide: 0.72;
+  }
+}
+
+/*
+  Hero: the card hangs on the right, the name takes whatever width is left. On
+  phones the card hangs in the middle, with the name on one line under it. The
+  canvas covers it all so the card can be thrown around.
+*/
+
+.hero {
+  position: relative;
+  margin-top: calc(var(--head) * -1);
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+.hero-inner {
+  display: grid;
+  align-content: start;
+  padding-block: calc(var(--head) + 1rem) 2rem;
+}
+.hero-name {
+  order: 1;
+  margin-top: 1.75rem;
+  font-size: calc((100vw - 2 * var(--gutter)) / 6.4);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+/* Each capital has a different space built into its left side. Line both up with the text. */
+.hero-name > :first-child {
+  margin-left: -0.08em;
+  /* That space shrinks as the letters are squashed. */
+  translate: calc(var(--squash, 0) * 0.036em) 0;
+}
+.hero-name > :last-child {
+  margin-left: -0.026em;
+}
+.hero-say {
+  order: 2;
+  margin-top: 1.125rem;
+}
+.card-place {
+  --size: min(64vw, 31svh, 22rem);
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  justify-self: center;
+}
+.card-slot {
+  width: var(--size);
+  aspect-ratio: 1024 / 1556;
+}
+.card-canvas {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.card-flip {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 0.625rem);
+  display: grid;
+  min-width: 3rem;
+  min-height: 3rem;
+  place-items: center;
+  align-content: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.card-flip:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+}
+.card-flat {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--on-card);
+}
+.card-flat img {
+  width: 100%;
+  height: 66%;
+  margin-block: 11% 6%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.card-flat p {
+  padding-inline: 7%;
+}
+@media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
+  .hero-inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--gap);
+    min-height: min(100svh, 62rem);
+    padding-block: calc(var(--head) + 2.5rem) 3rem;
+  }
+  .hero-say {
+    grid-area: 1 / 1 / 2 / 6;
+    margin-top: 0;
+  }
+  .hero-name > span {
+    display: block;
+    width: fit-content;
+  }
+  .hero-name {
+    grid-area: 2 / 1 / 3 / 9;
+    align-self: end;
+    margin-top: 2rem;
+    font-size: min(19.5vw, 34svh, 19rem);
+  }
+  .card-place {
+    --size: min(26vw, 41svh, 25rem);
+    grid-area: 1 / 9 / 3 / 13;
+    position: static;
+    padding-top: 7svh;
+    gap: 1.75rem;
+  }
+  .card-flip {
+    position: static;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: inherit;
+  }
+  .card-flip svg {
+    display: none;
+  }
+  .card-flip .sr-only {
+    all: unset;
+  }
+}
+
+/*
+  Slats: a billboard made of three-sided prisms, one per grid column. Turning
+  them a third of the way round swaps the picture.
+*/
+
+.slats {
+  container-type: inline-size;
+  border-block: 0.625rem solid var(--ink);
+  background: var(--ink);
+}
+.slats-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  aspect-ratio: var(--aspect);
+  overflow: hidden;
+  perspective: 160cqi;
+}
+.slats-back {
+  position: absolute;
+  inset: 0;
+  background-color: var(--surface);
+  background-repeat: no-repeat;
+  animation: settle 0.01s 1.3s both;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+  }
+}
+.slat {
+  /* From the middle of a prism to one of its sides. */
+  --r: calc(100cqi / var(--n) * 0.2887);
+  position: relative;
+  transform-style: preserve-3d;
+  translate: 0 0 calc(var(--r) * -1);
+  rotate: y calc(var(--turn) * -120deg);
+  transition: rotate 0.85s cubic-bezier(0.5, 0, 0.15, 1);
+  transition-delay: calc(var(--i) * 32ms);
+}
+.slat-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background-color: var(--surface);
+  background-repeat: no-repeat;
+  transform: rotateY(calc(var(--k) * 120deg)) translateZ(var(--r));
+}
+/* Sides fall into shadow as they turn away. */
+.slat-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #09090b;
+  opacity: 0.6;
+  transition: opacity 0.85s;
+  transition-delay: calc(var(--i) * 32ms);
+}
+.slat-face[data-front]::after {
+  opacity: 0;
+}
+
+/* Projects on the home page: the text scrolls, the billboard stays and turns. */
+
+.show-stage {
+  position: sticky;
+  z-index: 5;
+  top: var(--head);
+  margin-inline: calc(var(--gutter) * -1);
+}
+.show-step {
+  display: flex;
+  min-height: 48svh;
+  flex-direction: column;
+  padding-block: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .show {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .show-stage {
+    /* Takes up no height, so its middle can follow the middle of the text beside it. */
+    grid-area: 1 / 6 / 2 / 13;
+    top: 52svh;
+    align-self: start;
+    height: 0;
+    margin: 50svh calc(var(--gutter) * -1 - max(0px, (100vw - 90rem) / 2)) 50svh 0;
+  }
+  .show-stage > * {
+    transform: translateY(-50%);
+  }
+  .show-steps {
+    grid-area: 1 / 1 / 2 / 6;
+  }
+  .show-step {
+    min-height: 100svh;
+    justify-content: center;
+    padding-block: 0;
+    padding-right: 1rem;
+  }
+}
+
+/* Certificates: the title and list on the left, and the chosen one whole beside them. */
+
+@media (min-width: 1024px) {
+  .certificates {
+    grid-template-rows: auto 1fr;
+  }
+  .certificates .page-title {
+    --row: 100cqi;
+    --wide: 0.48;
+  }
+  .certificate {
+    position: sticky;
+    top: calc(var(--head) + 1.5rem);
+    /* As wide as the column, unless the screen is too short to show all of it. */
+    max-width: max(24rem, (100svh - 14rem) * 1.415);
+  }
+}
+
+/* Timeline: each role is a bar that starts when it started. */
+
+.years {
+  position: relative;
+  height: 2rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.years span {
+  position: absolute;
+  left: var(--at);
+  padding-left: 0.5rem;
+}
+.span {
+  position: relative;
+  min-height: 3rem;
+  background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px var(--year));
+}
+.span-bar,
+.span-ahead {
+  position: absolute;
+  top: 0;
+  height: 3rem;
+}
+.span-bar {
+  left: var(--from);
+  width: var(--for);
+  background: var(--accent);
+}
+/* The part of a degree that hasn't happened yet. */
+.span-ahead {
+  left: var(--now);
+  width: var(--left);
+  border: 2px solid var(--accent);
+  border-left: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .span-bar {
+      transform-origin: left;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 38%;
+    }
+    @keyframes grow {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+}
+
+/* Tools: the more places a tool was used, the wider its name is set. */
+
+.tool {
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.tool-name {
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tool-name {
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+  }
+}
+
+/* The address is the call to action, as wide as the page allows. */
+.email {
+  display: block;
+  width: fit-content;
+  margin-left: -0.03em;
+  font-size: calc((100vw - 2 * var(--gutter)) / 10.4);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-decoration-thickness: 0.055em;
+  text-underline-offset: 0.16em;
+}
+@media (min-width: 768px) {
+  .email {
+    font-size: calc((min(100vw, 90rem) - 2 * var(--gutter)) / 17.2);
+    font-stretch: 125%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .email {
+        animation: widen linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+    }
+  }
+}
+
+/* A project's architecture as slabs: closed on entry, pulled apart by scrolling */
+
+.stack {
+  container-type: inline-size;
+  perspective: 2200px;
+}
+.stack-floor {
+  position: relative;
+  display: grid;
+  place-items: center;
+  --gap-z: clamp(2.7rem, 9cqi, 4.6rem);
+  height: calc(61cqi + (var(--n) - 1) * var(--gap-z) * 0.82);
+}
+.stack-scene {
+  position: relative;
+  width: 71%;
+  transform-style: preserve-3d;
+  transform: translateY(calc((var(--n) - 1) * var(--gap-z) * 0.41))
+    rotateX(calc(54deg - var(--py, 0) * 7deg)) rotateZ(calc(-34deg + var(--px, 0) * 9deg));
+  transition: transform 0.5s var(--settle);
+}
+.stack-shadow {
+  position: absolute;
+  inset: 4% -4% -8% 2%;
+  background: rgb(9 9 11 / 0.32);
+  filter: blur(30px);
+  transform: translateZ(-14px);
+}
+.slab {
+  --edge: 11px;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  background: var(--slab);
+  color: var(--on-slab);
+  transform: translateZ(calc(var(--i) * var(--gap-z)));
+  transition: background-color 0.25s;
+}
+.slab-top {
+  position: relative;
+}
+.slab img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  transition: opacity 0.25s;
+}
+.slab::before,
+.slab::after {
+  content: "";
+  position: absolute;
+  background: var(--slab-edge);
+  transition: background-color 0.25s;
+}
+.slab::before {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: var(--edge);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+.slab::after {
+  top: 0;
+  right: 100%;
+  width: var(--edge);
+  height: 100%;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+  filter: brightness(0.82);
+}
+.slab-name {
+  position: absolute;
+  left: 1em;
+  bottom: 0.65em;
+  font-size: clamp(1rem, 3.6cqi, 1.9rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+/*
+  Callouts: on wide screens each layer's description is tied to its slab by a
+  line. They sit inside the 3D scene at the slab's right-hand corner, and undo
+  the scene's rotation so the words stay flat and move with the slab.
+*/
+.callout {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .stack-labelled .stack-floor {
+    --gap-z: 5.6rem;
+  }
+  .stack-labelled .slab-name {
+    display: none;
+  }
+  .callout {
+    position: absolute;
+    top: 100%;
+    left: 100%;
+    display: flex;
+    width: clamp(21rem, 29vw, 23.5rem);
+    height: 0;
+    align-items: flex-start;
+    color: var(--ink);
+    transform-origin: 0 0;
+    transform: rotateZ(calc(34deg - var(--px, 0) * 9deg)) rotateX(calc(-54deg + var(--py, 0) * 7deg));
+    transition: transform 0.5s var(--settle);
+  }
+  .callout::before {
+    content: "";
+    flex: none;
+    width: 3.25rem;
+    height: 2px;
+    margin-right: 0.85rem;
+    background: var(--ink);
+  }
+  .callout > span {
+    margin-top: -0.75rem;
+  }
+}
+.layer-name {
+  display: block;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.layer-detail {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+@media (hover: hover) {
+  /* Point at a description and the other slabs fade back. */
+  .stack-scene:has(.callout > span:hover) .slab:not(:has(.callout > span:hover)) {
+    background: color-mix(in srgb, var(--slab) 20%, var(--ground));
+    &::before,
+    &::after {
+      background: color-mix(in srgb, var(--slab-edge) 20%, var(--ground));
+    }
+    & img {
+      opacity: 0.2;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stack {
+      view-timeline: --stack;
+    }
+    .slab {
+      animation: pull-apart linear both;
+      animation-timeline: --stack;
+      animation-range: entry 10% cover 46%;
+    }
+    /* The words wait until there is room between the slabs. */
+    .callout {
+      animation: label linear both;
+      animation-timeline: --stack;
+      animation-range: cover 36% cover 46%;
+    }
+    @keyframes label {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes pull-apart {
+      from {
+        transform: translateZ(calc(var(--i) * 12px));
+      }
+    }
+  }
+}
+
+/* Portrait */
+
+.portrait {
+  perspective: 1200px;
+}
+.portrait-scene {
+  transform: rotateX(calc(var(--py, 0) * -5deg)) rotateY(calc(var(--px, 0) * 7deg));
+  transition: transform 0.5s var(--settle);
+}
+
+/* Chat */
+
+.chat-panel {
+  transform-origin: 100% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-panel {
+    animation: chat-in 0.28s var(--settle);
+  }
+  @keyframes chat-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.96);
+    }
+  }
+}
+
+/* Between pages: a project's picture travels from the billboard to its own page. */
+
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+}
+/* Crop both copies the same way, so they stay lined up while the frame changes shape. */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+/*
+  The new copy fades in quickly over the old one, so the picture never shows double
+  for long. Naming a fade also drops the browser's own, which adds the two together.
+*/
+::view-transition-old(.morph) {
+  animation: covered 0.01s 0.14s both;
+}
+@keyframes covered {
+  to {
+    opacity: 0;
+  }
+}
+::view-transition-new(.morph) {
+  animation: cover-old 0.14s both;
+}
+@keyframes cover-old {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

@@ -1,33 +1,19 @@
 import { NextResponse } from "next/server";
-import { projectsData } from "@/app/api/constants/projects";
-import { handleError } from "@/utils/errorHandler";
+import { projects } from "@/content/projects";
+import { absolute } from "@/lib/seo";
 
-const ADMIN_API_KEY = process.env.ADMIN_API_KEY;
+export const dynamic = "force-static";
 
-export async function GET() {
-  try {
-    const projects = projectsData.slice().sort((a, b) => a.order - b.order);
-    return NextResponse.json(projects);
-  } catch (error) {
-    return handleError(error);
-  }
-}
-
-export async function POST(req: Request) {
-  try {
-    const apiKey = req.headers.get("x-api-key");
-    if (apiKey !== ADMIN_API_KEY) {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
-      );
-    }
-
-    const body = await req.json();
-    // POST is not implemented for static data
-    return NextResponse.json({ error: "Not implemented for static data" }, { status: 501 });
-  } 
-  catch (error) {
-    return handleError(error);
-  }
+export function GET() {
+  return NextResponse.json(
+    projects.map((p, i) => ({
+      id: i + 1,
+      title: p.title,
+      description: p.summary,
+      imageUrl: absolute(p.image.src),
+      link: p.source,
+      live: p.live,
+      categories: [p.kind],
+    })),
+  );
 }

@@ -1,19 +1,31 @@
-import CertificationsPage from "./CertificationsPage";
-import type { Metadata } from "next";
+import { CertificateWall } from "@/components/CertificateWall";
+import { JsonLd } from "@/components/JsonLd";
+import { certifications, formatIssued } from "@/content/certifications";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { toSlide } from "@/lib/slide";
 
-export const metadata: Metadata = {
-  title: "Certifications",
-  description: "View the certifications earned by Rajesh in programming, web development, and full stack projects.",
-  keywords: ["Certifications", "Rajesh", "Programming", "Web Development", "Full Stack", "React", "Next.js"],
-  openGraph: {
-    title: "Certifications",
-    description: "View the certifications earned by Rajesh in programming, web development, and full stack projects.",
-    url: "https://trajesh.com.np/certifications",
-    siteName: "Rajesh",
-    type: "website",
-  },
-};
+export const metadata = pageMeta({
+  title: "Certificates | Rajesh Thapa, Full-Stack Developer",
+  description:
+    "Certificates earned by Rajesh Thapa in React, Node.js, JavaScript, Python, Java and responsive web design, with the original document for each.",
+  path: "/certifications",
+});
 
-export default function Page() {
-  return <CertificationsPage />;
+export default function CertificationsPage() {
+  return (
+    <>
+      <JsonLd graph={[breadcrumbs([["Certificates", "/certifications"]])]} />
+      <div className="wrap page-top">
+        <CertificateWall
+          items={certifications.map(({ title, issuer, issued, link, image }) => ({
+            title,
+            issuer,
+            issued: formatIssued(issued),
+            link,
+            slide: toSlide(image, 720),
+          }))}
+        />
+      </div>
+    </>
+  );
 }
