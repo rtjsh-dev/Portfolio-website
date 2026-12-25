@@ -13,11 +13,12 @@ npm run dev
 
 ## Change the content
 
-Everything on the site comes from three files:
+Everything on the site comes from four files:
 
 | File | What it holds |
 | --- | --- |
-| `src/content/site.ts` | Name, contact details, experience, education, and which tools were used where |
+| `src/content/site.ts` | Name, contact details, experience and education |
+| `src/content/expertise.ts` | Areas of expertise and their logos |
 | `src/content/projects.ts` | Projects and their case study pages |
 | `src/content/certifications.ts` | Certificates |
 

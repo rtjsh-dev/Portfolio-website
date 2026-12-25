@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageTitle } from "@/components/PageTitle";
 import { Roles } from "@/components/Roles";
 import { Tilt } from "@/components/Tilt";
-import { education, experience, pastExperience, site } from "@/content/site";
+import { education, experience, site } from "@/content/site";
 import { absolute, breadcrumbs, pageMeta, personRef } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -71,7 +71,7 @@ export default function AboutPage() {
       </div>
       <section className="wrap mt-(--section)" aria-labelledby="now">
         <h2 id="now" className="section-title mb-12 lg:mb-16">
-          What I do now
+          Experience
         </h2>
         <Roles items={[...experience, degree]} />
       </section>
@@ -80,13 +80,12 @@ export default function AboutPage() {
           Before that
         </h2>
         <ul className="mt-10 grid gap-x-(--gap) gap-y-8 md:grid-cols-2">
-          {[...pastExperience, ...schools].map((item) => (
+          {schools.map((item) => (
             <li key={item.title} className="border-t-2 border-ink pt-4">
               <h3 className="item-title">{item.title}</h3>
               <p>
                 {item.org}, <span className="whitespace-nowrap">{item.period}</span>
               </p>
-              {item.description && <p className="mt-2 max-w-md text-muted">{item.description}</p>}
             </li>
           ))}
         </ul>

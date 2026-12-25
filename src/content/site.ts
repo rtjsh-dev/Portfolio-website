@@ -36,20 +36,30 @@ export type TimelineItem = {
   org: string;
   period: string;
   description: string;
-  /** Year and month, for drawing it on the timeline. Leave `to` out while it's ongoing. */
+  /** First and last month, for drawing it on the timeline. Leave `to` out while it's ongoing. */
   from: string;
   to?: string;
 };
 
-/** Roles held now, newest first. */
+/** In the order they are shown. */
 export const experience: TimelineItem[] = [
+  {
+    title: "Frontend Developer",
+    org: "Sayapatri Group",
+    period: "Jun 2025 – Dec 2025",
+    from: "2025-06",
+    to: "2025-12",
+    description:
+      "I built responsive interfaces in React with the rest of the web team, starting on their three-month frontend internship.",
+  },
   {
     title: "Data Fellow",
     org: "EXCESS",
-    period: "Dec 2025 – Present",
+    period: "Dec 2025 – Mar 2026",
     from: "2025-12",
+    to: "2026-03",
     description:
-      "A fellowship with full access to DataCamp. I'm working through data analysis, visualisation and the basics of machine learning.",
+      "A fellowship with full access to DataCamp. I worked through data analysis, visualisation and the basics of machine learning.",
   },
   {
     title: "Technical Coordinator",
@@ -58,16 +68,6 @@ export const experience: TimelineItem[] = [
     from: "2025-02",
     description:
       "I plan workshops, hackathons and technical sessions for the college tech society, and coordinate the team that runs them. I was its Technical Manager the year before.",
-  },
-];
-
-export const pastExperience: Omit<TimelineItem, "from" | "to">[] = [
-  {
-    title: "Frontend Developer",
-    org: "Sayapatri Group",
-    period: "2025",
-    description:
-      "I built responsive interfaces in React with the rest of the web team, starting on their three-month frontend internship.",
   },
 ];
 
@@ -96,25 +96,6 @@ export const education: TimelineItem[] = [
     to: "2020-12",
     description: "",
   },
-];
-
-/** Where each tool has been used. The home page sets a tool's name wider the more places it lists. */
-export const work = [
-  { id: "interview-master", label: "Interview Master", href: "/projects/interview-master" },
-  { id: "job-tracker", label: "Job Tracker", href: "/projects/job-tracker" },
-  { id: "movie-recommender", label: "Movie Recommender", href: "/projects/movie-recommender" },
-  { id: "sayapatri", label: "Sayapatri Group" },
-  { id: "site", label: "This website" },
-] as const;
-
-export const tools: { name: string; usedIn: (typeof work)[number]["id"][] }[] = [
-  { name: "React", usedIn: ["interview-master", "job-tracker", "movie-recommender", "sayapatri", "site"] },
-  { name: "Tailwind CSS", usedIn: ["job-tracker", "movie-recommender", "site"] },
-  { name: "Next.js", usedIn: ["site"] },
-  { name: "TypeScript", usedIn: ["site"] },
-  { name: "Node.js, Express", usedIn: ["interview-master"] },
-  { name: "MongoDB", usedIn: ["interview-master"] },
-  { name: "Gemini API", usedIn: ["interview-master"] },
 ];
 
 export const skills = [

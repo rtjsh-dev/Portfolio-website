@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { certifications } from "@/content/certifications";
 import { projects } from "@/content/projects";
-import { education, experience, intro, pastExperience, site, skills, socials } from "@/content/site";
+import { education, experience, intro, site, skills, socials } from "@/content/site";
 
 type ChatHistoryItem = {
   role: "user" | "assistant";
@@ -62,7 +62,7 @@ const createSystemPrompt = async (mode?: "ai" | "human") => {
   const certLines = certifications
     .map((c) => `- ${c.title}, ${c.issuer} (${c.issued || "date not given"})`)
     .join("\n");
-  const timeline = (items: typeof pastExperience) =>
+  const timeline = (items: typeof experience) =>
     items.map((i) => `- ${i.title}, ${i.org} (${i.period}): ${i.description}`).join("\n");
 
   const profileFacts = `
@@ -76,10 +76,8 @@ Title: ${site.role}
 From: ${site.place}
 Bio, in Rajesh's words: ${intro}
 Skills: ${skills.join(", ")}
-Current roles:
+Experience (only roles marked Present are still held):
 ${timeline(experience)}
-Past roles, not held any more:
-${timeline(pastExperience)}
 Education:
 ${timeline(education)}
 Projects:

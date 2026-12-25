@@ -9,11 +9,14 @@ const decimal = (date: string) => {
   return year + (month - 1) / 12;
 };
 
-/** Roles held at the same time, drawn against the years so the overlap shows. */
+/** The end of a month, so a role that ended in December fills that month. */
+const end = (date: string) => decimal(date) + 1 / 12;
+
+/** Roles drawn against the years, so the overlaps show. */
 export function Roles({ items }: { items: TimelineItem[] }) {
   const now = decimal(site.updated);
   const first = Math.floor(Math.min(...items.map((item) => decimal(item.from))));
-  const last = Math.max(now, ...items.map((item) => (item.to ? decimal(item.to) : now)));
+  const last = Math.max(now, ...items.map((item) => (item.to ? end(item.to) : now)));
   const percent = (years: number) => `${((years / (last - first)) * 100).toFixed(3)}%`;
   const years = Array.from({ length: Math.ceil(last - first) }, (_, i) => first + i);
 
@@ -31,7 +34,7 @@ export function Roles({ items }: { items: TimelineItem[] }) {
       <ul>
         {items.map((item) => {
           const from = decimal(item.from);
-          const to = item.to ? decimal(item.to) : now;
+          const to = item.to ? end(item.to) : now;
           return (
             <li key={item.title} className="grid-12 gap-y-4 pb-12 lg:pb-0">
               <div className="lg:col-span-4! lg:pb-12">

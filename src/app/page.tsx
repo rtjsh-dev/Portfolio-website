@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { Expertise } from "@/components/Expertise";
 import { contactQr } from "@/components/id-card/contact-qr";
 import { IdCard } from "@/components/id-card/IdCard";
 import { Roles } from "@/components/Roles";
 import { Showcase } from "@/components/Showcase";
-import { Tools } from "@/components/Tools";
 import { certifications } from "@/content/certifications";
 import { projects } from "@/content/projects";
 import { education, experience, site } from "@/content/site";
@@ -56,7 +56,7 @@ export default function HomePage() {
 
       <section className="wrap mt-(--section)" aria-labelledby="now">
         <h2 id="now" className="section-title mb-12 max-w-2xl lg:mb-16">
-          Two roles and a degree, all at once
+          Work, community and a degree
         </h2>
         <Roles items={[...experience, education[0]]} />
         <p className="mt-6">
@@ -66,10 +66,10 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="wrap mt-(--section)" aria-labelledby="tools">
+      <section className="wrap mt-(--section)" aria-labelledby="expertise">
         <div className="grid-12 mb-12 items-end gap-y-5 lg:mb-16">
-          <h2 id="tools" className="section-title md:col-span-7!">
-            The wider the name, the more places I&apos;ve used it
+          <h2 id="expertise" className="section-title md:col-span-7!">
+            Areas of expertise
           </h2>
           <p className="max-w-sm md:col-span-5!">
             I&apos;ve also taken courses in Python and Java. All {certifications.length} of my certificates are{" "}
@@ -79,7 +79,7 @@ export default function HomePage() {
             .
           </p>
         </div>
-        <Tools />
+        <Expertise />
       </section>
 
       <section className="wrap mt-(--section)" aria-label="Contact">
