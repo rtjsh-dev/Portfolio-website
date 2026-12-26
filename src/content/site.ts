@@ -11,7 +11,7 @@ export const site = {
   phone: "+977 9843275701",
   place: "Okhaldhunga, Nepal",
   cv: "/cv.pdf",
-  updated: "2026-12-25",
+  updated: "2026-12-26",
 };
 
 export const socials = [
@@ -53,6 +53,14 @@ export const experience: TimelineItem[] = [
       "I built responsive interfaces in React with the rest of the web team, starting on their three-month frontend internship.",
   },
   {
+    title: "Technical Manager",
+    org: "AWS Student Builder Group, IOE Purwanchal Campus",
+    period: "Mar 2026 – Feb 2027",
+    from: "2026-03",
+    to: "2027-02",
+    description: "A student community on campus for learning and building with AWS. My term runs until February 2027.",
+  },
+  {
     title: "Data Fellow",
     org: "EXCESS",
     period: "Dec 2025 – Mar 2026",
@@ -67,7 +75,7 @@ export const experience: TimelineItem[] = [
     period: "Feb 2025 – Present",
     from: "2025-02",
     description:
-      "I plan workshops, hackathons and technical sessions for the college tech society, and coordinate the team that runs them. I was its Technical Manager the year before.",
+      "I plan workshops, hackathons and technical sessions for the college tech society, and coordinate the team that runs them.",
   },
 ];
 

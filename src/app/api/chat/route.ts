@@ -76,7 +76,8 @@ Title: ${site.role}
 From: ${site.place}
 Bio, in Rajesh's words: ${intro}
 Skills: ${skills.join(", ")}
-Experience (only roles marked Present are still held):
+Today is ${new Date().toISOString().slice(0, 10)}.
+Experience (a role is still held if it says Present or its end month has not passed):
 ${timeline(experience)}
 Education:
 ${timeline(education)}
