@@ -37,7 +37,7 @@ export const projects: Project[] = [
     image: interviewMaster,
     imageAlt:
       "Interview Master home page with the heading Answer it here first, beside a practice interview question on a card",
-    live: "https://unodostresjob.vercel.app",
+    live: "https://interviewmaster.trajesh.com.np",
     source: "https://github.com/rtjsh-dev/interview-master",
     stack: ["React", "Node.js", "Express", "MongoDB", "Gemini API", "Zod", "Puppeteer"],
     layers: [

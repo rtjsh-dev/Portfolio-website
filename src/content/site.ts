@@ -58,7 +58,8 @@ export const experience: TimelineItem[] = [
     period: "Mar 2026 – Feb 2027",
     from: "2026-03",
     to: "2027-02",
-    description: "A student community on campus for learning and building with AWS. My term runs until February 2027.",
+    description:
+      "I've conducted workshops on AWS, cloud computing and Linux for the student community on campus. My term runs until February 2027.",
   },
   {
     title: "Data Fellow",
@@ -72,10 +73,11 @@ export const experience: TimelineItem[] = [
   {
     title: "Technical Coordinator",
     org: "ACES, Purwanchal Campus",
-    period: "Feb 2025 – Present",
+    period: "Feb 2025 – Feb 2026",
     from: "2025-02",
+    to: "2026-02",
     description:
-      "I plan workshops, hackathons and technical sessions for the college tech society, and coordinate the team that runs them.",
+      "I planned workshops, hackathons and technical sessions for the college tech society, and coordinated the team that ran them.",
   },
 ];
 

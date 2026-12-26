@@ -45,7 +45,7 @@ export default function AboutPage() {
                 printer in between.
               </p>
               <p>
-                I also teach. I&apos;ve mentored a five-day HTML and CSS boot camp in Itahari, and I plan workshops and
+                I also teach. I&apos;ve mentored a five-day HTML and CSS boot camp in Itahari, and I planned workshops and
                 hackathons for ACES, my college&apos;s tech society.
               </p>
             </div>
