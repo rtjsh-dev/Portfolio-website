@@ -501,6 +501,12 @@
 
 /* Projects on the home page: the text scrolls, the billboard stays and turns. */
 
+.show-title {
+  margin-bottom: 2rem;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
 .show-stage {
   position: sticky;
   z-index: 5;
@@ -514,6 +520,10 @@
   padding-block: 2.5rem;
 }
 @media (min-width: 1024px) {
+  .show-title {
+    /* The first project is centred on a full screen, so move it up into the empty space above it. */
+    margin-bottom: calc(-1 * max(0px, 50svh - 16rem));
+  }
   .show {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));

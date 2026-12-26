@@ -47,8 +47,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="wrap mt-24 lg:mt-0" aria-labelledby="projects">
-        <h2 id="projects" className="sr-only">
+      <section className="wrap mt-24" aria-labelledby="projects">
+        <h2 id="projects" className="show-title">
           Projects
         </h2>
         <Showcase items={shown} />
