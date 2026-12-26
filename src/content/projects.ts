@@ -36,7 +36,7 @@ export const projects: Project[] = [
       "You give it a job description, your resume as a PDF and a few sentences about yourself. It returns a report for that specific role: a match score, technical and behavioural questions with the reason each one gets asked, the skills you're missing ranked by severity, and a day-by-day plan.",
     image: interviewMaster,
     imageAlt:
-      "Interview Master's report form, with fields for job title, job description, resume upload and self-description",
+      "Interview Master home page with the heading Answer it here first, beside a practice interview question on a card",
     live: "https://unodostresjob.vercel.app",
     source: "https://github.com/rtjsh-dev/interview-master",
     stack: ["React", "Node.js", "Express", "MongoDB", "Gemini API", "Zod", "Puppeteer"],
