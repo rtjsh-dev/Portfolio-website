@@ -7,7 +7,7 @@ import { absolute, breadcrumbs, pageMeta } from "@/lib/seo";
 import { titleSize } from "@/lib/title";
 
 const description =
-  "Web apps by Rajesh Thapa: an AI interview coach in Node.js and React, a job application tracker and a film search. Each has a live demo and source code.";
+  "Full-stack apps by Rajesh Thapa in React and Node.js: an AI interview coach and a task manager with a 3D board. Both have a live demo and source code.";
 
 export const metadata = pageMeta({
   title: "Projects by Rajesh Thapa | React and Node.js Apps",
@@ -35,7 +35,7 @@ export default function ProjectsPage() {
       <div className="wrap page-top">
         <PageTitle>Projects</PageTitle>
         <p className="lead mt-8 max-w-lg">
-          Three apps, all live, all with their source on GitHub. Each stack shows what an app is made of, from the
+          Two apps, both live, both with their source on GitHub. Each stack shows what an app is made of, from the
           screen you use down to where its data lives.
         </p>
         {projects.map((project, i) => (
