@@ -117,5 +117,6 @@ export const skills = [
   "Node.js",
   "Express",
   "MongoDB",
+  "Docker",
   "Git",
 ];
