@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
-import devTasks from "@/assets/projects/devtasks.webp";
 import interviewMaster from "@/assets/projects/interview-master.webp";
+import jobTracker from "@/assets/projects/job-tracker.webp";
+import movieRecommender from "@/assets/projects/movie-recommender.webp";
 
 export type Project = {
   slug: string;
@@ -66,44 +67,64 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "devtasks",
-    title: "DevTasks",
-    kind: "Full-stack web app",
-    year: "2026",
-    summary: "Plan your day on a drag-and-drop board, get reminded before things are due, and see what you got through.",
+    slug: "job-tracker",
+    title: "Job Tracker",
+    kind: "Front-end web app",
+    year: "2025",
+    summary: "A place to log every job application and see where each one stands, with no account needed.",
     metaDescription:
-      "DevTasks is a full-stack task manager by Rajesh Thapa, built with Next.js, TypeScript, Express and MongoDB, with reminders and a 3D view of your board.",
+      "Job Tracker is a React and Tailwind CSS app by Rajesh Thapa for logging job applications, following eight stages and seeing your offer rate.",
     intro:
-      "Tasks move from To do to Done on a board, by dragging their cards or the matching blocks on a flight of 3D stairs. It reminds you in the app and by email before something is due, times focus sessions with breaks in between, and charts what you finished each week. The start page works without an account.",
-    image: devTasks,
-    imageAlt:
-      "DevTasks start page with the heading Your day on one board, beside tasks shown as coloured blocks on 3D stairs",
-    live: "https://devtask.trajesh.com.np",
-    source: "https://github.com/rtjsh-dev/DevTasks",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "Node.js", "Express", "MongoDB"],
+      "Add an application with the company, role and source, then move it through eight stages from applied to offer, rejected or withdrawn. A dashboard shows how many are still active, how many you sent in the last 30 days and your offer rate.",
+    image: jobTracker,
+    imageAlt: "Job Tracker home page with the heading Stay Updated on Your Job Hunt",
+    live: "https://job-tracker-9hfg.vercel.app/",
+    source: "https://github.com/rtjsh-dev/Job-Tracker",
+    stack: ["React", "React Router", "Tailwind CSS", "localStorage"],
     layers: [
-      { name: "Interface", detail: "Next.js, React and Tailwind CSS: board, table and calendar" },
-      { name: "3D stairs", detail: "Three.js draws every task as a block you can drag" },
-      { name: "API", detail: "Express, with cookie sessions and Google sign-in" },
-      { name: "Reminders", detail: "Checked every minute, sent in the app and by email" },
-      { name: "Storage", detail: "MongoDB holds tasks, reminders and focus sessions" },
+      { name: "Interface", detail: "React and Tailwind CSS: dashboard, list and form" },
+      { name: "Pages", detail: "React Router moves between home, jobs and dashboard" },
+      { name: "Storage", detail: "localStorage, so the data stays in your browser" },
     ],
     notes: [
       {
-        heading: "Cards move before the server answers",
-        body: "Dropping a card updates the board straight away and saves in the background. If saving fails, the card goes back to where it was.",
+        heading: "No backend needed",
+        body: "Applications are saved to localStorage. There is nothing to sign up for, and your job hunt never leaves your own browser.",
       },
       {
-        heading: "Reminders follow the task",
-        body: "Every change to a task works out its reminders again: the morning before it's due, 15 minutes before it starts, and after three days of waiting. Each one is claimed in a single database update, so running several servers doesn't send it twice.",
+        heading: "The dashboard is worked out from the list",
+        body: "Totals, active applications, the 30-day count and the offer rate are all calculated from the saved applications, so they can't fall out of step.",
+      },
+    ],
+  },
+  {
+    slug: "movie-recommender",
+    title: "Movie Recommender",
+    kind: "Front-end web app",
+    year: "2025",
+    summary: "Search for a film, see its rating and year, and find out what other visitors are looking up.",
+    metaDescription:
+      "Movie Recommender is a React app by Rajesh Thapa that searches films through the TMDB API and ranks what's trending from real visitor searches with Appwrite.",
+    intro:
+      "The home page lists popular films from TMDB with their poster, rating, language and year. Search narrows it down as you type, and a trending row shows the five films visitors search for most.",
+    image: movieRecommender,
+    imageAlt: "Movie Recommender home page with three film posters above the search heading",
+    live: "https://movie-recommender-inky-iota.vercel.app",
+    source: "https://github.com/rtjsh-dev/Movie-Recommender",
+    stack: ["React", "Tailwind CSS", "TMDB API", "Appwrite"],
+    layers: [
+      { name: "Interface", detail: "React and Tailwind CSS: search, cards and trending row" },
+      { name: "Film data", detail: "TMDB API for posters, ratings and search" },
+      { name: "Search counts", detail: "Appwrite records what people look for" },
+    ],
+    notes: [
+      {
+        heading: "Trending comes from visitors",
+        body: "Each successful search adds one to a counter in Appwrite. The trending row is the five highest counts, not a list copied from somewhere else.",
       },
       {
-        heading: "The focus timer survives a reload",
-        body: "It counts down to a saved end time, so it carries on after a reload and shows the same in every tab. Sessions that can't be sent wait in the browser, and each has its own id, so sending one again doesn't count it twice.",
-      },
-      {
-        heading: "You can try it before signing up",
-        body: "The start page has a working board with sample tasks. Any you add wait in the browser tab, then move to your own board when you create an account.",
+        heading: "Search waits for you to finish typing",
+        body: "Input is debounced by 500 milliseconds, so typing a full title sends one request to TMDB and not one for every letter.",
       },
     ],
   },

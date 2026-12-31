@@ -655,18 +655,9 @@
   white-space: nowrap;
   transition: font-stretch 0.35s var(--settle);
 }
-@media (max-width: 767.98px) {
-  /* An odd one out fills the last row, with its name the same size as the others. */
-  .expertise li:last-child:nth-child(odd) {
-    grid-column: span 2;
-  }
-  .expertise li:last-child:nth-child(odd) span {
-    font-size: clamp(1.125rem, 6.5cqi - 2.1px, 2rem);
-  }
-}
 @media (min-width: 768px) {
   .expertise {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (hover: hover) {

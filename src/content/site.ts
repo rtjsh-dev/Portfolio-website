@@ -11,7 +11,7 @@ export const site = {
   phone: "+977 9843275701",
   place: "Okhaldhunga, Nepal",
   cv: "/cv.pdf",
-  updated: "2026-12-29",
+  updated: "2026-12-26",
 };
 
 export const socials = [
@@ -29,7 +29,7 @@ export const nav = [
 ];
 
 export const intro =
-  "I study computer engineering at IOE Purwanchal Campus in Dharan, and I worked as a frontend developer at Sayapatri Group before. My own projects are full-stack web apps, with React in front and a Node.js API behind.";
+  "I study computer engineering at IOE Purwanchal Campus in Dharan, and I worked as a frontend developer at Sayapatri Group before. My own projects range from React front ends to a full-stack app with a Node.js API.";
 
 export type TimelineItem = {
   title: string;
@@ -117,6 +117,5 @@ export const skills = [
   "Node.js",
   "Express",
   "MongoDB",
-  "Docker",
   "Git",
 ];

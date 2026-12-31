@@ -53,7 +53,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
       <header className="flex items-start justify-between gap-4 py-4 pr-3 pl-5">
         <div>
           <h2 className="item-title">Ask about my work</h2>
-          <p className="text-[0.9375rem] text-muted">Talk about me.</p>
+          <p className="text-[0.9375rem] text-muted">An AI answers here, and it can be wrong.</p>
         </div>
         <button
           type="button"

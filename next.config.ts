@@ -16,8 +16,6 @@ const nextConfig: NextConfig = {
         destination: "https://trajesh.com.np/:path*",
         permanent: true,
       },
-      // Projects that were taken off the site. Search engines still know their pages.
-      { source: "/projects/:old(job-tracker|movie-recommender)", destination: "/projects", permanent: true },
     ];
   },
 };

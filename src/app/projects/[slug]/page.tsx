@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: Props) {
             "@type": "SoftwareSourceCode",
             name: `${project.title} source code`,
             codeRepository: project.source,
-            programmingLanguage: project.stack.includes("TypeScript") ? "TypeScript" : "JavaScript",
+            programmingLanguage: "JavaScript",
             author: personRef,
           },
         ]}
