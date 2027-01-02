@@ -1,6 +1,6 @@
 export const site = {
   url: "https://trajesh.com.np",
-  name: "Rajesh Thapa",
+  name: "Raju Thapa",
   nameDevanagari: "राजेश थापा",
   handle: "rtjsh",
   role: "Full-stack developer",
