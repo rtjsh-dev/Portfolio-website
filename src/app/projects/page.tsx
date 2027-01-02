@@ -7,7 +7,7 @@ import { absolute, breadcrumbs, pageMeta } from "@/lib/seo";
 import { titleSize } from "@/lib/title";
 
 const description =
-  "Web apps by Rajesh Thapa: an AI interview coach in Node.js and React, a job application tracker and a film search. Each has a live demo and source code.";
+  "Web apps by Rajesh Thapa: an AI interview coach in Node.js and React, a daily task board and a cinema booking site with live seat maps. Each has a live demo and source code.";
 
 export const metadata = pageMeta({
   title: "Projects by Rajesh Thapa | React and Node.js Apps",

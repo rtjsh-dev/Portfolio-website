@@ -1,6 +1,6 @@
 export const site = {
   url: "https://trajesh.com.np",
-  name: "Raju Thapa",
+  name: "Rajesh Thapa",
   nameDevanagari: "राजेश थापा",
   handle: "rtjsh",
   role: "Full-stack developer",
@@ -11,7 +11,7 @@ export const site = {
   phone: "+977 9843275701",
   place: "Okhaldhunga, Nepal",
   cv: "/cv.pdf",
-  updated: "2026-12-26",
+  updated: "2027-01-02",
 };
 
 export const socials = [

@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
+import devTask from "@/assets/projects/devtask.webp";
 import interviewMaster from "@/assets/projects/interview-master.webp";
-import jobTracker from "@/assets/projects/job-tracker.webp";
-import movieRecommender from "@/assets/projects/movie-recommender.webp";
+import ticketReel from "@/assets/projects/ticketreel.webp";
 
 export type Project = {
   slug: string;
@@ -67,64 +67,87 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "job-tracker",
-    title: "Job Tracker",
-    kind: "Front-end web app",
-    year: "2025",
-    summary: "A place to log every job application and see where each one stands, with no account needed.",
+    slug: "devtask",
+    title: "Dev Task",
+    kind: "Full-stack web app",
+    year: "2026",
+    summary:
+      "A daily task manager. Keep what you have to do on a drag-and-drop board, get reminded before it is due, and see what you got through.",
     metaDescription:
-      "Job Tracker is a React and Tailwind CSS app by Rajesh Thapa for logging job applications, following eight stages and seeing your offer rate.",
+      "Dev Task is a full-stack daily task manager by Rajesh Thapa, built with Next.js, React, TypeScript, Tailwind CSS, Node.js, Express, REST, MongoDB and Mongoose.",
     intro:
-      "Add an application with the company, role and source, then move it through eight stages from applied to offer, rejected or withdrawn. A dashboard shows how many are still active, how many you sent in the last 30 days and your offer rate.",
-    image: jobTracker,
-    imageAlt: "Job Tracker home page with the heading Stay Updated on Your Job Hunt",
-    live: "https://job-tracker-9hfg.vercel.app/",
-    source: "https://github.com/rtjsh-dev/Job-Tracker",
-    stack: ["React", "React Router", "Tailwind CSS", "localStorage"],
+      "A daily task manager. Tasks sit on a drag-and-drop board, moving from one stage to the next as the day goes on. It reminds you before a task is due, and keeps a record of what you got through so you can see how far you've come.",
+    image: devTask,
+    imageAlt:
+      "Dev Task home page with the heading Your day on one board, beside task blocks stacked on steps for To do, Doing, Waiting, Done and Dropped",
+    live: "https://devtask.trajesh.com.np/",
+    source: "https://github.com/rtjsh-dev/DevTasks.git",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "REST",
+      "MongoDB",
+      "Mongoose",
+    ],
     layers: [
-      { name: "Interface", detail: "React and Tailwind CSS: dashboard, list and form" },
-      { name: "Pages", detail: "React Router moves between home, jobs and dashboard" },
-      { name: "Storage", detail: "localStorage, so the data stays in your browser" },
+      { name: "Interface", detail: "Next.js, React, TypeScript and Tailwind CSS: the drag-and-drop board" },
+      { name: "API", detail: "Node.js and Express, exposing the tasks over a REST API" },
+      { name: "Database", detail: "MongoDB with Mongoose for tasks, due dates and finished work" },
     ],
     notes: [
       {
-        heading: "No backend needed",
-        body: "Applications are saved to localStorage. There is nothing to sign up for, and your job hunt never leaves your own browser.",
+        heading: "Cards move before the server answers",
+        body: "Dragging a task to another column updates the board straight away and saves in the background. If saving fails, the card goes back to where it was.",
       },
       {
-        heading: "The dashboard is worked out from the list",
-        body: "Totals, active applications, the 30-day count and the offer rate are all calculated from the saved applications, so they can't fall out of step.",
+        heading: "Reminders come before the deadline",
+        body: "Every task has a due date, and a reminder is raised before that time. Changing a task works its reminder out again, so it never points at the old deadline.",
+      },
+      {
+        heading: "You can see what you got through",
+        body: "Finished work stays on the board instead of disappearing, so there is a record of what you completed and how the day went.",
       },
     ],
   },
   {
-    slug: "movie-recommender",
-    title: "Movie Recommender",
-    kind: "Front-end web app",
-    year: "2025",
-    summary: "Search for a film, see its rating and year, and find out what other visitors are looking up.",
+    slug: "ticketreel",
+    title: "Ticket Reel",
+    kind: "Full-stack web app",
+    year: "2026",
+    summary:
+      "A booking site for a small chain of cinemas: pick a film and a time, choose seats on a live map of the hall, pay and get a ticket with a QR code.",
     metaDescription:
-      "Movie Recommender is a React app by Rajesh Thapa that searches films through the TMDB API and ranks what's trending from real visitor searches with Appwrite.",
+      "Ticket Reel is a cinema booking site by Rajesh Thapa with live seat maps and QR tickets, built with React, Vite, TypeScript, Fastify, Prisma, PostgreSQL and Redis.",
     intro:
-      "The home page lists popular films from TMDB with their poster, rating, language and year. Search narrows it down as you type, and a trending row shows the five films visitors search for most.",
-    image: movieRecommender,
-    imageAlt: "Movie Recommender home page with three film posters above the search heading",
-    live: "https://movie-recommender-inky-iota.vercel.app",
-    source: "https://github.com/rtjsh-dev/Movie-Recommender",
-    stack: ["React", "Tailwind CSS", "TMDB API", "Appwrite"],
+      "A booking site for a small chain of cinemas. People pick a film and a time, choose seats on a live map of the hall, pay and get a ticket with a QR code. Three rules hold even when many people want the same seats at once: a seat is never sold twice, a retried request never books or charges twice, and seats that are held or booked but not paid for free themselves.",
+    image: ticketReel,
+    imageAlt:
+      "TicketReel film page with the heading Nine Floors Down, its poster and a row of film posters along the bottom",
+    live: "https://ticketreel.trajesh.com.np",
+    source: "https://github.com/rtjsh-dev/cinema_booking.git",
+    stack: ["TypeScript", "Fastify", "Prisma", "PostgreSQL", "Redis", "React", "Vite"],
     layers: [
-      { name: "Interface", detail: "React and Tailwind CSS: search, cards and trending row" },
-      { name: "Film data", detail: "TMDB API for posters, ratings and search" },
-      { name: "Search counts", detail: "Appwrite records what people look for" },
+      { name: "Interface", detail: "React and Vite: film listings, showtimes and a live map of the hall" },
+      { name: "API", detail: "Fastify in TypeScript, serving showtimes, seat holds and bookings" },
+      { name: "Data", detail: "Prisma with PostgreSQL for films, halls, showtimes and tickets" },
+      { name: "Holds", detail: "Redis keeps seat holds and frees the ones that go unpaid" },
     ],
     notes: [
       {
-        heading: "Trending comes from visitors",
-        body: "Each successful search adds one to a counter in Appwrite. The trending row is the five highest counts, not a list copied from somewhere else.",
+        heading: "A seat is never sold twice",
+        body: "When two people go for the same seat at once, only one claim can succeed. Every hold and booking is checked against the seat, so the second customer can't pay for a seat that's already gone.",
       },
       {
-        heading: "Search waits for you to finish typing",
-        body: "Input is debounced by 500 milliseconds, so typing a full title sends one request to TMDB and not one for every letter.",
+        heading: "A retry never books or charges twice",
+        body: "A request sent again, because the connection dropped or the button was pressed twice, resolves to the booking that already exists instead of creating another one.",
+      },
+      {
+        heading: "Unpaid seats free themselves",
+        body: "Seats that are held or booked but not paid for return to the hall when their time runs out, so an abandoned checkout doesn't keep a seat out of reach.",
       },
     ],
   },
